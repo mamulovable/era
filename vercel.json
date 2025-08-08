@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npx remix vite:build",
+  "framework": "remix",
+  "installCommand": "pnpm install",
+  "outputDirectory": "build",
+  "regions": [
+    "iad1"
+  ],
+}
