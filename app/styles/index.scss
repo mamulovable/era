@@ -1,0 +1,38 @@
+@use 'variables.scss';
+@use 'z-index.scss';
+@use 'animations.scss';
+@use 'components/terminal.scss';
+@use 'components/resize-handle.scss';
+@use 'components/code.scss';
+@use 'components/editor.scss';
+@use 'components/toast.scss';
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Modern dynamic viewport height with fallback */
+.app-height {
+  height: 100vh; /* Fallback for very old browsers */
+  height: var(--app-height, 100vh); /* JavaScript fallback for older browsers */
+  height: 100dvh; /* Modern browsers - respects dynamic UI */
+}
+
+/* Support for iOS safe areas */
+@supports (padding: env(safe-area-inset-top)) {
+  .app-height {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+:root {
+  --gradient-opacity: 0.8;
+  --primary-color: rgba(71, 181, 87, var(--gradient-opacity));
+  --secondary-color: rgba(16, 87, 27, var(--gradient-opacity));
+  --accent-color: rgba(25, 99, 45, var(--gradient-opacity));
+}
